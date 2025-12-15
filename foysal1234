@@ -1,0 +1,153 @@
+Problem 1:
+
+source code:
+#!/bin/bash
+
+
+check_prime() {
+    n=$1
+    if [ $n -le 1 ]; then
+        echo "$n is NOT a Prime number"
+        return
+    fi
+
+    for ((i=2; i*i<=n; i++))
+    do
+        if [ $((n%i)) -eq 0 ]; then
+            echo "$n is NOT a Prime number"
+            return
+        fi
+    done
+    echo "$n is a Prime number"
+}
+
+check_leap_year() {
+    y=$1
+    if (( (y%4==0 && y%100!=0) || y%400==0 )); then
+        echo "$y is a Leap Year"
+    else
+        echo "$y is NOT a Leap Year"
+    fi
+}
+
+sum_of_series() {
+    n=$1
+    sum=0
+    for ((i=1; i<=n; i++))
+    do
+        sum=$((sum+i))
+    done
+    echo "Sum of series (1 to $n) = $sum"
+}
+
+
+read -p "Enter a number: " num
+
+while true
+do
+    echo "----------------------"
+    echo "1. Check Prime"
+    echo "2. Check Leap Year"
+    echo "3. Print Sum of Series (1 to n)"
+    echo "4. Exit"
+    echo "----------------------"
+    read -p "Enter your choice: " choice
+
+    case $choice in
+        1) check_prime $num ;;
+        2) check_leap_year $num ;;
+        3) sum_of_series $num ;;
+        4) echo "Exiting Program"; exit ;;
+        *) echo "Invalid Choice" ;;
+    esac
+done
+
+
+
+
+
+        Problem 2:
+
+
+
+
+        #!/bin/bash
+
+read -p "Enter starting year: " start
+read -p "Enter ending year: " end
+
+count=0
+
+echo "Leap Years between $start and $end:"
+
+for ((year=start; year<=end; year++))
+do
+    if (( (year%4==0 && year%100!=0) || year%400==0 )); then
+        echo "$year"
+        count=$((count+1))
+    fi
+done
+
+echo "------------------------"
+echo "Total Leap Years = $count"
+
+
+
+
+    problem 3 :
+
+
+    #!/bin/bash
+
+pass_count=0
+fail_count=0
+
+read -p "Enter number of students: " n
+
+for ((i=1; i<=n; i++))
+do
+    echo "-----------------------------"
+    read -p "Enter Student ID: " sid
+    read -p "Enter marks of Subject 1: " m1
+    read -p "Enter marks of Subject 2: " m2
+    read -p "Enter marks of Subject 3: " m3
+
+    total=$((m1 + m2 + m3))
+    percentage=$((total * 100 / 300))
+
+    
+    if [ $percentage -ge 80 ]; then
+        grade="A+"
+        result="Pass"
+        pass_count=$((pass_count+1))
+    elif [ $percentage -ge 70 ]; then
+        grade="A"
+        result="Pass"
+        pass_count=$((pass_count+1))
+    elif [ $percentage -ge 60 ]; then
+        grade="B"
+        result="Pass"
+        pass_count=$((pass_count+1))
+    elif [ $percentage -ge 50 ]; then
+        grade="C"
+        result="Pass"
+        pass_count=$((pass_count+1))
+    else
+        grade="F"
+        result="Fail"
+        fail_count=$((fail_count+1))
+    fi
+
+    echo "----- Student Result -----"
+    echo "Student ID   : $sid"
+    echo "Total Marks  : $total / 300"
+    echo "Percentage   : $percentage%"
+    echo "Grade        : $grade"
+    echo "Result       : $result"
+done
+
+echo "=============================="
+echo "Final Summary"
+echo "Total Students : $n"
+echo "Passed         : $pass_count"
+echo "Failed         : $fail_count"
